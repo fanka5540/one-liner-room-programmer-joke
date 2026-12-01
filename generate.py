@@ -1,9 +1,21 @@
+"""make.fun contest entry: "The One-Liner Room: Funniest Programmer Joke".
+
+When run, this program writes the entry's one-line joke into
+/output/entry.txt, creating the /output directory if needed.
+Only the Python 3 standard library is used.
+"""
+
 import os
 
-ENTRY = "Why do programmers prefer dark mode? Because light attracts bugs."
+JOKE = "Why do programmers prefer dark mode? Because light attracts bugs."
+OUTPUT_PATH = "/output/entry.txt"
 
-out_dir = "/output" if os.path.isdir("/output") or os.access("/", os.W_OK) else "output"
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(ENTRY)
-print(ENTRY)
+
+def main():
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(JOKE + "\n")
+
+
+if __name__ == "__main__":
+    main()
